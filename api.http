@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Create task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete REST API assignment",
+  "description": "Implement and test the endpoints.",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T10:00:00.000Z"
+}
+
+### Missing title: expected 400
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{ "description": "This request has no title." }
+
+### Read all
+GET {{baseUrl}}/api/tasks
+
+### Filter completed
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Read one
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "isCompleted": true, "title": "Completed REST API assignment" }
+
+### Delete
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
