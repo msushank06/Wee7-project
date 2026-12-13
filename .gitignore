@@ -1,1 +1,13 @@
-node_modules/\n.env\ncoverage/\n.DS_Store\nnpm-debug.log*\n
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Other files
+.DS_Store
